@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type Z11PROJ_ASSIGN",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "Z11PROJ_ASSIGN",
+  "sapObjectType": "Z11PROJ_ASSIGN",
+  "rootNode": true
+}

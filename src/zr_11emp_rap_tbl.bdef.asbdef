@@ -1,0 +1,61 @@
+managed implementation in class ZBP_R_11EMP_RAP_TBL unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_11EMP_RAP_TBL alias emp
+persistent table Z11_EMP_RAP_TBL
+extensible
+draft table Z11EMP_RAP_TBL_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   EmployeeID;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   EmployeeID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for Z11_EMP_RAP_TBL corresponding extensible
+  {
+    EmployeeID = EMPLOYEE_ID;
+    FirstName = FIRST_NAME;
+    LastName = LAST_NAME;
+    Email = EMAIL;
+    Phone = PHONE;
+    DateOfBirth = DATE_OF_BIRTH;
+    Gender = GENDER;
+    HireDate = HIRE_DATE;
+    Salary = SALARY;
+    AnnualSalary = ANNUAL_SALARY;
+    Bonus = BONUS;
+    Currencycode = CURRENCYCODE;
+    DepartmentID = DEPARTMENT_ID;
+    ManagerID = MANAGER_ID;
+    EmployeeStatus = EMPLOYEE_STATUS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

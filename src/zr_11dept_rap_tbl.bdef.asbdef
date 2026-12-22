@@ -1,0 +1,57 @@
+managed implementation in class ZBP_R_11DEPT_RAP_TBL unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_11DEPT_RAP_TBL alias dept
+persistent table Z11_DEPT_RAP_TBL
+extensible
+draft table Z11DPT_RAP_TBL_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   DepartmentID;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   DepartmentID;
+
+
+  create;
+  update;
+  delete;
+
+  //Changes By Z06-start
+  validation CheckDepartment_CreationDate on save { field CreatedOn;}
+//Changes By Z06-End
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for Z11_DEPT_RAP_TBL corresponding extensible
+  {
+    DepartmentID = DEPARTMENT_ID;
+    DepartmentName = DEPARTMENT_NAME;
+    Description = DESCRIPTION;
+    Location = LOCATION;
+    ManagerID = MANAGER_ID;
+    CreatedOn = CREATED_ON;
+    Status = STATUS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

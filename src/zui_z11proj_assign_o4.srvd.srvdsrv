@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_11PROJ_ASSIGN'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_11PROJ_ASSIGN'
+  }
+}
+define service ZUI_Z11PROJ_ASSIGN_O4 provider contracts odata_v4_ui {
+  expose ZC_11PROJ_ASSIGN as proj_assign;
+}

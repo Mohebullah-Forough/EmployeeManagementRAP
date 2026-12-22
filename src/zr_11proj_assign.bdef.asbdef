@@ -1,0 +1,53 @@
+managed implementation in class ZBP_R_11PROJ_ASSIGN unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_11PROJ_ASSIGN alias proj_assign
+persistent table Z11_PROJ_ASSIGN
+extensible
+draft table Z11PROJ_ASSIGN_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   AssignmentID;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   AssignmentID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for Z11_PROJ_ASSIGN corresponding extensible
+  {
+    AssignmentID = ASSIGNMENT_ID;
+    EmployeeID = EMPLOYEE_ID;
+    ProjectID = PROJECT_ID;
+    Role = ROLE;
+    AssignmentDate = ASSIGNMENT_DATE;
+    ReleaseDate = RELEASE_DATE;
+    AssignmentStatus = ASSIGNMENT_STATUS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

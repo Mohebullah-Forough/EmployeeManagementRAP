@@ -1,0 +1,54 @@
+managed implementation in class ZBP_R_11PROJ_RAP_TBL unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_11PROJ_RAP_TBL alias proj
+persistent table Z11_PROJ_RAP_TBL
+extensible
+draft table Z11PRJ_RAP_TBL_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   ProjectID;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   ProjectID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for Z11_PROJ_RAP_TBL corresponding extensible
+  {
+    ProjectID = PROJECT_ID;
+    ProjectName = PROJECT_NAME;
+    Description = DESCRIPTION;
+    StartDate = START_DATE;
+    EndDate = END_DATE;
+    Budget = BUDGET;
+    Currencycode = CURRENCYCODE;
+    ProjectStatus = PROJECT_STATUS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+}

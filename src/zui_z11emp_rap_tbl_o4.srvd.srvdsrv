@@ -1,0 +1,15 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_11EMP_RAP_TBL'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_11EMP_RAP_TBL'
+  }
+}
+define service ZUI_Z11EMP_RAP_TBL_O4
+  provider contracts odata_v4_ui {
+  expose ZC_11EMP_RAP_TBL          as emp;
+  expose z11_manager_id_value_help as ManagerValueHelp;
+  expose ZI_GENDER_VALUE_HELP      as GenderValueHelp;
+  expose Z06_DEPT_ID_VALUE_HELP    as DepartmentValueHelp;
+}

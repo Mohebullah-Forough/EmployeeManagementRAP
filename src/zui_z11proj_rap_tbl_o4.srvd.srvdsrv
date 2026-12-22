@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_11PROJ_RAP_TBL'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_11PROJ_RAP_TBL'
+  }
+}
+define service ZUI_Z11PROJ_RAP_TBL_O4 provider contracts odata_v4_ui {
+  expose ZC_11PROJ_RAP_TBL as proj;
+}

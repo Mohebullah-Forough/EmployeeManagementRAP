@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_11PROJ_RAP_TBL'
+@MappingRole: true
+define role ZC_11PROJ_RAP_TBL {
+  grant select on ZC_11PROJ_RAP_TBL
+  where INHERITING CONDITIONS FROM ENTITY ZR_11PROJ_RAP_TBL REPLACING { ROOT WITH _BaseEntity };
+}
